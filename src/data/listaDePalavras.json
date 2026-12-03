@@ -1,0 +1,47 @@
+[
+    {
+        "nivel": "facil",
+        "palavras": [
+            "casa",
+            "bola",
+            "gato",
+            "mesa",
+            "janela",
+            "banana",
+            "carro",
+            "sapato",
+            "flor",
+            "cadeira"
+        ]
+    },
+    {
+        "nivel": "medio",
+        "palavras": [
+            "escada",
+            "relógio",
+            "computador",
+            "travesseiro",
+            "mercado",
+            "bicicleta",
+            "telefone",
+            "garrafa",
+            "hospital",
+            "almofada"
+        ]
+    },
+    {
+        "nivel": "dificil",
+        "palavras": [
+            "laboratório",
+            "helicóptero",
+            "paralelepípedo",
+            "microscópio",
+            "astronauta",
+            "biblioteca",
+            "termômetro",
+            "arqueologia",
+            "metamorfose",
+            "extraordinário"
+        ]
+    }
+]

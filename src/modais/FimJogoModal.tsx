@@ -3,6 +3,7 @@ import { useContext } from "react";
 import { AppContext } from "../contexts/AppContext";
 import { useRouter } from "next/compat/router";
 import { generateGamePDF } from "../utils/generatePdf";
+import Link from "next/link";
 
 const ModalFimJogos = ({
   dicaSemantica,
@@ -26,7 +27,7 @@ const ModalFimJogos = ({
 
   const close = () => {
     onClose();
-    route?.push("/");
+    route?.push("/home");
   };
 
   return (
@@ -74,9 +75,9 @@ const ModalFimJogos = ({
         </Box>
 
         <Box sx={style.row}>
-          <Button onClick={close} sx={style.confirmButton}>
+          <Link href="/home" style={{ textDecoration: "none" }}>
             Voltar ao início
-          </Button>
+          </Link>
         </Box>
       </Box>
     </Modal>

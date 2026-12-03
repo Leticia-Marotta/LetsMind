@@ -1,0 +1,212 @@
+[
+    {
+        "palavra": "cama",
+        "imagem": "https://openmoji.org/data/color/svg/1F6CF.svg",
+        "nivel": "facil",
+        "dicaSemantica": "Um móvel",
+        "dicaFonetica": "Ca..."
+    },
+    {
+        "palavra": "arvore",
+        "imagem": "https://openmoji.org/data/color/svg/1F332.svg",
+        "nivel": "facil",
+        "dicaSemantica": "Algo que cresce ao ar livre",
+        "dicaFonetica": "Ar..."
+    },
+    {
+        "palavra": "lapis",
+        "imagem": "https://openmoji.org/data/color/svg/270F.svg",
+        "nivel": "facil",
+        "dicaSemantica": "Usado para escrever",
+        "dicaFonetica": "La..."
+    },
+    {
+        "palavra": "casa",
+        "imagem": "https://openmoji.org/data/color/svg/1F3E0.svg",
+        "nivel": "facil",
+        "dicaSemantica": "Um tipo de construção",
+        "dicaFonetica": "Ca..."
+    },
+    {
+        "palavra": "faca",
+        "imagem": "https://openmoji.org/data/color/svg/1F52A.svg",
+        "nivel": "facil",
+        "dicaSemantica": "Usado para cortar",
+        "dicaFonetica": "Fa..."
+    },
+    {
+        "palavra": "pente",
+        "imagem": "https://openmoji.org/data/color/svg/1FAAE.svg",
+        "nivel": "facil",
+        "dicaSemantica": "Usado para arrumar o cabelo",
+        "dicaFonetica": "Pe..."
+    },
+    {
+        "palavra": "flor",
+        "imagem": "https://openmoji.org/data/color/svg/1F33C.svg",
+        "nivel": "facil",
+        "dicaSemantica": "Cresce em jardins",
+        "dicaFonetica": "Flo..."
+    },
+    {
+        "palavra": "serra",
+        "imagem": "https://openmoji.org/data/color/svg/E348.svg",
+        "nivel": "facil",
+        "dicaSemantica": "Usado por carpinteiros",
+        "dicaFonetica": "Ser..."
+    },
+    {
+        "palavra": "unicornio",
+        "imagem": "https://openmoji.org/data/color/svg/1F984.svg",
+        "nivel": "facil",
+        "dicaSemantica": "Um animal místico",
+        "dicaFonetica": "Uni..."
+    },
+    {
+        "palavra": "escova de dente",
+        "imagem": "https://openmoji.org/data/color/svg/1FAA5.svg",
+        "nivel": "facil",
+        "dicaSemantica": "Usado para limpar os dentes",
+        "dicaFonetica": "Es..."
+    },
+    {
+        "palavra": "helicóptero",
+        "imagem": "https://openmoji.org/data/color/svg/1F681.svg",
+        "nivel": "medio",
+        "dicaSemantica": "Um meio de transporte aéreo",
+        "dicaFonetica": "He..."
+    },
+    {
+        "palavra": "vassoura",
+        "imagem": "https://openmoji.org/data/color/svg/1F9F9.svg",
+        "nivel": "medio",
+        "dicaSemantica": "Usada para limpar",
+        "dicaFonetica": "Vas..."
+    },
+    {
+        "palavra": "polvo",
+        "imagem": "https://openmoji.org/data/color/svg/1F419.svg",
+        "nivel": "medio",
+        "dicaSemantica": "Um animal marinho",
+        "dicaFonetica": "Pol..."
+    },
+    {
+        "palavra": "cogumelo",
+        "imagem": "https://openmoji.org/data/color/svg/1F344.svg",
+        "nivel": "medio",
+        "dicaSemantica": "Algo comestível",
+        "dicaFonetica": "Co..."
+    },
+    {
+        "palavra": "cadeira de rodas",
+        "imagem": "https://openmoji.org/data/color/svg/E327.svg",
+        "nivel": "medio",
+        "dicaSemantica": "Econtrado em hospitais",
+        "dicaFonetica": "Ca..."
+    },
+    {
+        "palavra": "camelo",
+        "imagem": "https://openmoji.org/data/color/svg/1F42B.svg",
+        "nivel": "medio",
+        "dicaSemantica": "Um animal",
+        "dicaFonetica": "Ca..."
+    },
+    {
+        "palavra": "máscara",
+        "imagem": "https://openmoji.org/data/color/svg/E145.svg",
+        "nivel": "medio",
+        "dicaSemantica": "Parte de fantasia",
+        "dicaFonetica": "Ma..."
+    },
+    {
+        "palavra": "lesma",
+        "imagem": "https://openmoji.org/data/color/svg/1F40C.svg",
+        "nivel": "medio",
+        "dicaSemantica": "Um animal",
+        "dicaFonetica": "Le..."
+    },
+    {
+        "palavra": "canoa",
+        "imagem": "https://openmoji.org/data/color/svg/1F6F6.svg",
+        "nivel": "medio",
+        "dicaSemantica": "Usado na água",
+        "dicaFonetica": "Ca..."
+    },
+    {
+        "palavra": "globo",
+        "imagem": "https://openmoji.org/data/color/svg/1F30E.svg",
+        "nivel": "medio",
+        "dicaSemantica": "Representa a Terra",
+        "dicaFonetica": "Glo..."
+    },
+    {
+        "palavra": "esquilo",
+        "imagem": "https://openmoji.org/data/color/svg/1F9AB.svg",
+        "nivel": "dificil",
+        "dicaSemantica": "Um animal",
+        "dicaFonetica": "Es..."
+    },
+    {
+        "palavra": "rinoceronte",
+        "imagem": "https://openmoji.org/data/color/svg/1F98F.svg",
+        "nivel": "dificil",
+        "dicaSemantica": "Um grande animal",
+        "dicaFonetica": "Ri..."
+    },
+    {
+        "palavra": "cacto",
+        "imagem": "https://openmoji.org/data/color/svg/1F335.svg",
+        "nivel": "dificil",
+        "dicaSemantica": "Uma coisa que cresce",
+        "dicaFonetica": "Ca..."
+    },
+    {
+        "palavra": "harpa",
+        "imagem": "https://openmoji.org/data/color/svg/1FA89.svg",
+        "nivel": "dificil",
+        "dicaSemantica": "Um instrumento musical",
+        "dicaFonetica": "Ha..."
+    },
+    {
+        "palavra": "estetoscopio",
+        "imagem": "https://openmoji.org/data/color/svg/1FA7A.svg",
+        "nivel": "dificil",
+        "dicaSemantica": "Usado por médicos e enfermeiras",
+        "dicaFonetica": "Est..."
+    },
+    {
+        "palavra": "piramides",
+        "imagem": "https://openmoji.org/data/color/svg/E20F.svg",
+        "nivel": "dificil",
+        "dicaSemantica": "Encontrada no egito",
+        "dicaFonetica": "Pi..."
+    },
+    {
+        "palavra": "bussola",
+        "imagem": "https://openmoji.org/data/color/svg/1F9ED.svg",
+        "nivel": "dificil",
+        "dicaSemantica": "Usada para se localizar",
+        "dicaFonetica": "Bu..."
+    },
+    {
+        "palavra": "abaco",
+        "imagem": "https://openmoji.org/data/color/svg/1F9EE.svg",
+        "nivel": "dificil",
+        "dicaSemantica": "Usado para contar",
+        "dicaFonetica": "Aba..."
+    },
+    {
+        "palavra": "paleta",
+        "imagem": "https://openmoji.org/data/color/svg/1F3A8.svg",
+        "nivel": "dificil",
+        "dicaSemantica": "Artistas usam",
+        "dicaFonetica": "Pa..."
+    },
+    {
+        "palavra": "transferidor",
+        "imagem": "https://openmoji.org/data/color/svg/1F4D0.svg",
+        "nivel": "dificil",
+        "dicaSemantica": "Usado para medir ângulos",
+        "dicaFonetica": "Tran..."
+    }
+]

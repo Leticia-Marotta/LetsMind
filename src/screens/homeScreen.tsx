@@ -6,7 +6,6 @@ import {
   CardActionArea,
   CardContent,
   CardMedia,
-  Chip,
   Grid,
   Typography,
 } from "@mui/material";
@@ -16,15 +15,19 @@ import { ArrowForwardRounded } from "@mui/icons-material";
 import games from "../data/games.json";
 
 import { SxProps, Theme } from "@mui/material/styles";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { AppContext } from "../contexts/AppContext";
 import Link from "next/link";
 import { IJogos } from "../interfaces/jogoInterface";
 
 const HomeScreen = () => {
-  const { userName, setSelectedJogo } = useContext(AppContext);
+  const { userName, setSelectedJogo, setNivel } = useContext(AppContext);
 
   const jogos = games as IJogos[];
+
+  useEffect(() => {
+    setNivel("facil");
+  }, []);
   return (
     <Box sx={style.content}>
       <Box sx={style.header}>
@@ -57,7 +60,7 @@ const HomeScreen = () => {
                     sx={style.gameImage}
                   />
 
-                  {jogo.id != 1 && <Box sx={style.comingSoon}>Em breve</Box>}
+                  {/* {jogo.id > 4 && <Box sx={style.comingSoon}>Em breve</Box>} */}
                 </Box>
 
                 <CardContent sx={style.cardContent}>

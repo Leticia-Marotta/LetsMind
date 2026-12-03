@@ -4,7 +4,7 @@
         "nome": "Teste de Trilhas",
         "logo": "/TesteTrilhas.png",
         "path": "/testeDeTrilhas",
-        "descricao": "Conecte os elementos na ordem correta, seguindo a sequência de letras e números.",
+        "descricao": "Conecte os elementos apresentados na tela na sequência correta, seguindo a ordem indicada para cada nível. Utilize o mouse para clicar e arrastar entre os elementos, formando uma trilha contínua sem pular ou alterar a sequência. Ex: A->B->C ou A->2->B->2...",
         "sobre": "O Teste de Trilhas estimula a atenção, a memória de trabalho e a flexibilidade mental. Ao exigir que o usuário conecte elementos em uma sequência específica o cérebro é incentivado a se adaptar e organizar informações de forma eficiente. Essa prática contribui para melhorar o raciocínio, a concentração e o controle executivo, habilidades fundamentais para a realização de tarefas do dia a dia.",
         "niveis": [
             {
@@ -25,8 +25,8 @@
         "id": 2,
         "nome": "Nomeação de Boston",
         "logo": "/NomeacaoBoston.png",
-        "path": "/nomeacao-boston",
-        "descricao": "Lembre o nome das imagens e receba dicas, se precisar",
+        "path": "/nomeacaoDeBoston",
+        "descricao": "Observe a imagem apresentada e digite o nome correspondente ao objeto. Se precisar, utilize as dicas semântica e fonética para ajudar na identificação.",
         "sobre": "A teste Nomeação de Boston estimula a linguagem, a memória e a capacidade de associação entre imagens e palavras, exercitando o acesso ao vocabulário e a recuperação de palavras armazenadas na memória. O uso de dicas semânticas e fonéticas ajuda a fortalecer conexões cognitivas relacionadas à compreensão, reconhecimento e produção da fala, contribuindo para melhorar a comunicação e a fluência verbal no dia a dia.",
         "niveis": [
             {
@@ -45,10 +45,10 @@
     },
     {
         "id": 3,
-        "nome": "Teste de Lista de Palavras",
+        "nome": "Lista de Palavras",
         "logo": "/ListaPalavras.png",
-        "path": "/teste-lista-palavras",
-        "descricao": "Memorize as palavras apresentadas e digite o que lembrar.",
+        "path": "/listaDePalavras",
+        "descricao": "Memorize as palavras apresentadas na tela. Após a exibição, digite todas as palavras que conseguir lembrar e clique em Enviar para finalizar sua tentativa.",
         "sobre": "O Teste de Lista de Palavras ajuda a estimular a memória, a atenção e a capacidade de concentração. Ao observar e recordar palavras apresentadas na tela, o cérebro é treinado para armazenar, organizar e recuperar informações com mais eficiência. A atividade também auxilia no fortalecimento da memória de curto prazo e da memória verbal, habilidades importantes para tarefas do dia a dia, como lembrar recados, nomes, listas e informações recentes.",
         "niveis": [
             {
@@ -69,8 +69,8 @@
         "id": 4,
         "nome": "Reprodução de linhas",
         "logo": "/LinhasQuadrado.png",
-        "path": "/linhas-quadrado",
-        "descricao": "Copie as linhas do modelo apresentado no quadrado ao lado",
+        "path": "/reproducaoDeLinhas",
+        "descricao": "Observe atentamente o modelo apresentado à esquerda. Em seguida, reproduza o mesmo padrão conectando os pontos do quadrado à direita, na mesma sequência de conexões. Quando terminar, clique em Enviar para verificar sua resposta.",
         "sobre": "O jogo de Reprodução de Linhas ajuda a estimular a atenção, a memória visual e a coordenação motora. Ao observar e reproduzir os padrões corretamente, o jogador exercita o foco, a percepção espacial e o planejamento, habilidades importantes para a reabilitação cognitiva e para o dia a dia.",
         "niveis": [
             {
@@ -91,8 +91,8 @@
         "id": 5,
         "nome": "Colorindo Quadrados",
         "logo": "/ColorirQuadrado.png",
-        "path": "/colorir-quadrados",
-        "descricao": "Reproduza o padrão de cores apresentado no modelo",
+        "path": "/colorindoQuadrados",
+        "descricao": "Observe o modelo apresentado no quadro à esquerda. Em seguida, utilize as cores disponíveis na paleta para reproduzir o mesmo padrão noquadro à direita. Preste atenção às cores e às posições dos quadrados. Quando terminar, clique em Enviar para verificar sua resposta.",
         "sobre": "O jogo Colorindo Quadrados ajuda a estimular a atenção, a memória visual e a percepção espacial. O objetivo é observar o desenho colorido apresentado e reproduzir o mesmo padrão no quadro ao lado, utilizando as cores disponíveis. Durante a atividade, o jogador exercita concentração, organização visual e coordenação motora ao arrastar as cores para os locais corretos.",
         "niveis": [
             {
@@ -113,8 +113,8 @@
         "id": 6,
         "nome": "Cor-respondência",
         "logo": "/CorRespondencia.png",
-        "path": "/cor-respondencia",
-        "descricao": "Leia a palavra e escreva a cor correspondente",
+        "path": "/corRespondencia",
+        "descricao": "Observe o nome da cor apresentado à esquerda e a palavra exibida à direita, que pode estar escrita em uma cor diferente. Sua tarefa é identificar se a cor da palavra corresponde ao nome apresentado à esquerda.",
         "sobre": "O jogo Cor-respondência trabalha atenção, concentração e controle cognitivo. O objetivo é observar o nome das cores e identificar rapidamente se a cor exibida corresponde ao texto apresentado. Durante a atividade, o cérebro precisa interpretar a palavra e também analisar a cor visual mostrada na tela, estimulando velocidade de raciocínio, foco e flexibilidade mental. Esse exercício pode auxiliar no treinamento da atenção seletiva, memória operacional e controle inibitório, ajudando o usuário a manter o foco mesmo diante de informações conflitantes.",
         "niveis": [
             {
