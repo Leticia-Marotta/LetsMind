@@ -17,6 +17,7 @@ import { AppContext } from "@/src/contexts/AppContext";
 import Header from "@/src/commons/header";
 import InstructionCard from "@/src/commons/instructionCard";
 import { COMMON_STYLES } from "@/src/utils/styles";
+import Toast, { TTypes } from "@/src/commons/toast";
 
 const COLORS = ["yellow", "red", "blue", "green"];
 
@@ -27,25 +28,31 @@ const LEVEL_SIZES: Record<string, number> = {
 };
 
 const ColorirQuadrados = () => {
-  const { selectedJogo, nivel, setNivel } = useContext(AppContext);
-
-  const [showAlert, setShowAlert] = useState(false);
+  const { selectedJogo, nivel, setNivel, setShowToast } =
+    useContext(AppContext);
   const [message, setMessage] = useState("");
-
-  const [openModal, setOpenModal] = useState(false);
+  const [type, setType] = useState<TTypes>("error");
   const [openFinishModal, setOpenFinishModal] = useState(false);
-
   const [model, setModel] = useState<(string | null)[][]>([]);
   const [grid, setGrid] = useState<(string | null)[][]>([]);
-
   const [rows, setRows] = useState(4);
   const [cols, setCols] = useState(4);
-
   const [startTime, setStartTime] = useState<Date>(new Date());
   const [endTime, setEndTime] = useState<Date>(new Date());
-
   const [errors, setErrors] = useState(0);
   const [dragColor, setDragColor] = useState<string | null>(null);
+
+  const MAX_STAGE_WIDTH = 900;
+
+  const CELL_SIZE = Math.min(50, (MAX_STAGE_WIDTH - 200) / (cols * 2));
+
+  const OFFSET_X = 30;
+  const OFFSET_Y = 30;
+
+  const secondGridX = OFFSET_X + cols * CELL_SIZE + 100;
+
+  const stageWidth = secondGridX + cols * CELL_SIZE + OFFSET_X;
+  const stageHeight = rows * CELL_SIZE + OFFSET_Y * 2 + 100;
 
   // Cria uma matriz vazia
   const createEmptyGrid = (rowCount: number, colCount: number) => {
@@ -167,62 +174,39 @@ const ColorirQuadrados = () => {
 
     if (localErrors > 0) {
       setErrors((prev) => prev + localErrors);
-
+      setType("error");
       setMessage(`Ops! Você teve ${localErrors} erro(s)!`);
-      setShowAlert(true);
+      setShowToast(true);
 
       return;
     }
 
-    // Avança de nível somente quando acertar
     if (nivel === "facil") {
-      setOpenModal(true);
+      setMessage("Parabéns, você acertou! Vamos para o nível médio");
+      setType("success");
       setNivel("medio");
+      setShowToast(true);
     } else if (nivel === "medio") {
-      setOpenModal(true);
+      setType("success");
+      setMessage("Parabéns, você acertou! Vamos para o nível difícil");
       setNivel("dificil");
-    } else {
+      setShowToast(true);
+    } else if (nivel === "dificil") {
       setEndTime(new Date());
       setOpenFinishModal(true);
     }
   };
 
-  // Gera um novo modelo no mesmo nível
   const handleNewPattern = () => {
     generateRandomModel(rows, cols);
     setErrors((prev) => prev + 1);
   };
 
-  // Reinicia o jogo
-  const handleRestart = () => {
-    setErrors(0);
-    setShowAlert(false);
-    setOpenModal(false);
-    setOpenFinishModal(false);
-    setDragColor(null);
-
-    initializeGame(nivel);
-  };
-  const MAX_STAGE_WIDTH = 900;
-  const MAX_STAGE_HEIGHT = 650;
-
-  const CELL_SIZE = Math.min(50, (MAX_STAGE_WIDTH - 200) / (cols * 2));
-
-  const OFFSET_X = 30;
-  const OFFSET_Y = 30;
-
-  const secondGridX = OFFSET_X + cols * CELL_SIZE + 100;
-
-  const stageWidth = secondGridX + cols * CELL_SIZE + OFFSET_X;
-  const stageHeight = rows * CELL_SIZE + OFFSET_Y * 2 + 100;
-
   return (
     <Box sx={style.page}>
-      {/* CABEÇALHO */}
       <Header nivel={nivel} selectedJogo={selectedJogo} />
       <InstructionCard text={selectedJogo.descricao} />
 
-      {/* ÁREA DO JOGO */}
       <Box sx={COMMON_STYLES.gameCard}>
         <Box sx={COMMON_STYLES.gameHeader}>
           <Typography sx={COMMON_STYLES.gameTitle}>
@@ -241,14 +225,11 @@ const ColorirQuadrados = () => {
           </Button>
         </Box>
 
-        {/* IDENTIFICAÇÃO DOS QUADROS */}
         <Box sx={style.canvasLabels}>
           <Typography sx={style.canvasLabel}>MODELO</Typography>
-
           <Typography sx={style.canvasLabel}>SUA RESPOSTA</Typography>
         </Box>
 
-        {/* CANVAS */}
         <Box sx={style.canvasWrapper}>
           <Box sx={style.canvasScroll}>
             <Stage
@@ -260,7 +241,6 @@ const ColorirQuadrados = () => {
               }}
             >
               <Layer>
-                {/* MODELO */}
                 {model.map((row, r) =>
                   row.map((color, c) => (
                     <Rect
@@ -276,7 +256,6 @@ const ColorirQuadrados = () => {
                   )),
                 )}
 
-                {/* GRADE DO JOGADOR */}
                 {grid.map((row, r) =>
                   row.map((color, c) => (
                     <Rect
@@ -297,7 +276,6 @@ const ColorirQuadrados = () => {
                   )),
                 )}
 
-                {/* PALETA DE CORES */}
                 {COLORS.map((color, i) => (
                   <Circle
                     key={color}
@@ -327,7 +305,6 @@ const ColorirQuadrados = () => {
                         handleDrop(row, col, color);
                       }
 
-                      // Retorna a cor à posição original
                       e.target.position({
                         x:
                           OFFSET_X +
@@ -346,7 +323,6 @@ const ColorirQuadrados = () => {
           </Box>
         </Box>
 
-        {/* PROGRESSO */}
         <Box sx={style.progressContainer}>
           <Typography sx={style.progressText}>
             Quadrados coloridos:{" "}
@@ -355,7 +331,6 @@ const ColorirQuadrados = () => {
           </Typography>
         </Box>
 
-        {/* BOTÕES */}
         <Box sx={style.buttons}>
           <Button
             variant="contained"
@@ -375,21 +350,7 @@ const ColorirQuadrados = () => {
         </Box>
       </Box>
 
-      {/* ALERTA
-      <Toast
-        open={showAlert}
-        text={message}
-        onClose={() => setShowAlert(false)}
-        backgroundColor="#FFE55D"
-      />
-
-      <ModalInfoJogos
-        isOpen={openModal}
-        onClose={() => setOpenModal(false)}
-        path={selectedJogo.path}
-      /> */}
-
-      {/* MODAL DE FINALIZAÇÃO */}
+      <Toast text={message} type={type} />
       <ModalFimJogos
         isOpen={openFinishModal}
         onClose={() => setOpenFinishModal(false)}

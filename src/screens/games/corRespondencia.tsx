@@ -12,6 +12,7 @@ import InstructionCard from "@/src/commons/instructionCard";
 // import ModalInfoJogos from "@commons/modals/ModalInfoJogo";
 import ModalFimJogos from "@/src/modais/FimJogoModal";
 import { COMMON_STYLES } from "@/src/utils/styles";
+import Toast, { TTypes } from "@/src/commons/toast";
 
 type ColorType = "black" | "yellow" | "red" | "blue";
 
@@ -41,15 +42,14 @@ const getRandom = (): ColorType =>
   COLORS[Math.floor(Math.random() * COLORS.length)];
 
 const CorRespondencia = () => {
-  const { nivel, setNivel, selectedJogo } = useContext(AppContext);
+  const { nivel, setNivel, selectedJogo, setShowToast } =
+    useContext(AppContext);
 
   const [round, setRound] = useState<RoundItem[]>([]);
   const [index, setIndex] = useState(0);
-
-  const [showAlert, setShowAlert] = useState(false);
-  const [openModal, setOpenModal] = useState(false);
   const [openFinishModal, setOpenFinishModal] = useState(false);
-
+  const [message, setMessage] = useState<string>("");
+  const [type, setType] = useState<TTypes>("error");
   const [startDate, setStartDate] = useState<Date>(new Date());
   const [endDate, setEndDate] = useState<Date>(new Date());
   const [errors, setErrors] = useState(0);
@@ -84,7 +84,6 @@ const CorRespondencia = () => {
     if (!current) return;
 
     if (answer !== current.isMatch) {
-      setShowAlert(true);
       setErrors((prev) => prev + 1);
     }
 
@@ -94,12 +93,16 @@ const CorRespondencia = () => {
     }
 
     if (nivel === "facil") {
-      setOpenModal(true);
+      setMessage("Parabéns, você acertou! Vamos para o nível médio");
+      setType("success");
       setNivel("medio");
+      setShowToast(true);
     } else if (nivel === "medio") {
-      setOpenModal(true);
+      setType("success");
+      setMessage("Parabéns, você acertou! Vamos para o nível difícil");
       setNivel("dificil");
-    } else {
+      setShowToast(true);
+    } else if (nivel === "dificil") {
       setEndDate(new Date());
       setOpenFinishModal(true);
     }
@@ -107,26 +110,23 @@ const CorRespondencia = () => {
 
   const handleRestart = () => {
     generateRound(nivel);
-    setErrors(0);
-    setStartDate(new Date());
-    setEndDate(new Date());
-    setShowAlert(false);
-    setOpenModal(false);
-    setOpenFinishModal(false);
+    setIndex((prev) => prev + 1);
   };
 
   if (!current) return null;
 
+  useEffect(() => {
+    setStartDate(new Date());
+  }, []);
+
   return (
     <Box sx={style.page}>
       <Header nivel={nivel} selectedJogo={selectedJogo} />
-
       <InstructionCard text={selectedJogo.descricao} />
 
       <Box sx={COMMON_STYLES.gameCard}>
         <Box sx={COMMON_STYLES.gameHeader}>
           <Typography sx={COMMON_STYLES.gameTitle}>Cor-respondência</Typography>
-
           <Button
             onClick={handleRestart}
             startIcon={<RestartAltRoundedIcon />}
@@ -136,30 +136,19 @@ const CorRespondencia = () => {
           </Button>
         </Box>
 
-        {/* ÁREA DO JOGO */}
         <Box sx={style.gameArea}>
           <Typography sx={style.question}>
             As duas informações correspondem?
           </Typography>
 
           <Box sx={style.itemsContainer}>
-            {/* PALAVRA DA ESQUERDA */}
             <Box sx={style.itemBox}>
-              {/* <Typography sx={style.itemLabel}>
-                NOME DA COR
-              </Typography> */}
-
               <Typography sx={style.leftWord}>
                 {COLOR_NAMES[current.left]}
               </Typography>
             </Box>
 
-            {/* PALAVRA DA DIREITA */}
             <Box sx={style.itemBox}>
-              {/* <Typography sx={style.itemLabel}>
-                PALAVRA COLORIDA
-              </Typography> */}
-
               <Typography
                 sx={{
                   ...style.rightWord,
@@ -171,7 +160,6 @@ const CorRespondencia = () => {
             </Box>
           </Box>
 
-          {/* BOTÕES DE RESPOSTA */}
           <Typography sx={style.answerLabel}>Escolha sua resposta:</Typography>
 
           <Box sx={style.buttonsContainer}>
@@ -193,7 +181,6 @@ const CorRespondencia = () => {
           </Box>
         </Box>
 
-        {/* PROGRESSO */}
         <Box sx={style.progressContainer}>
           <Typography sx={style.progressText}>
             Item {index + 1} de {round.length}
@@ -209,6 +196,8 @@ const CorRespondencia = () => {
           </Box>
         </Box>
       </Box>
+      
+      <Toast text={message} type={type} />
 
       <ModalFimJogos
         isOpen={openFinishModal}

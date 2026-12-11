@@ -4,8 +4,6 @@ import { useContext, useEffect, useState } from "react";
 import { TextField, Button, Typography, Box } from "@mui/material";
 import AbcIcon from "@mui/icons-material/Abc";
 import VolumeUpIcon from "@mui/icons-material/VolumeUp";
-import ArrowBack from "@mui/icons-material/ArrowBack";
-import Link from "next/link";
 import RestartAltRoundedIcon from "@mui/icons-material/RestartAltRounded";
 
 import ModalFimJogos from "@/src/modais/FimJogoModal";
@@ -15,10 +13,13 @@ import { INomeacaoBoston } from "@/src/interfaces/nomeacaoBostonInterface";
 import Header from "@/src/commons/header";
 import InstructionCard from "@/src/commons/instructionCard";
 import { COMMON_STYLES } from "@/src/utils/styles";
+import Toast, { TTypes } from "@/src/commons/toast";
 
 const NomeacaoBoston = () => {
-  const { nivel, setNivel, selectedJogo } = useContext(AppContext);
-
+  const { nivel, setNivel, selectedJogo, setShowToast } =
+    useContext(AppContext);
+  const [message, setMessage] = useState<string>("");
+  const [type, setType] = useState<TTypes>("error");
   const [index, setIndex] = useState(0);
   const [resposta, setResposta] = useState("");
   const [showDicaSemantica, setShowDicaSemantica] = useState(false);
@@ -69,20 +70,25 @@ const NomeacaoBoston = () => {
       setResposta("");
       setShowDicaSemantica(false);
       setIndex((prev) => prev + 1);
+      setShowToast(true);
+      setType("success");
+      setMessage("Muito bem! Vamos para a próxima imagem");
     } else {
+      setShowToast(true);
+      setType("error");
+      setMessage(
+        "Ops, esse não é o nome correto. Se precisar de dica, você pode escolher dica semântica e/ou fonética",
+      );
       setErrors((prev) => prev + 1);
     }
   };
 
-  // Inicializa o tempo do jogo
   useEffect(() => {
     setStartDate(new Date());
   }, []);
 
-  // Carrega as figuras correspondentes ao nível atual
   useEffect(() => {
     const filtered = nomeacaoBoston.filter((item) => item.nivel === nivel);
-
     setItems(shuffleArray(filtered));
     setIndex(0);
     setResposta("");
@@ -94,11 +100,15 @@ const NomeacaoBoston = () => {
     if (items.length === 0 || index < items.length) return;
 
     if (nivel === "facil") {
-      setIndex(0);
+      setMessage("Parabéns, você acertou! Vamos para o nível médio");
+      setType("success");
       setNivel("medio");
+      setShowToast(true);
     } else if (nivel === "medio") {
-      setIndex(0);
+      setType("success");
+      setMessage("Parabéns, você acertou! Vamos para o nível difícil");
       setNivel("dificil");
+      setShowToast(true);
     } else if (nivel === "dificil") {
       setEndDate(new Date());
       setOpenFinishModal(true);
@@ -110,7 +120,6 @@ const NomeacaoBoston = () => {
     setNivel("facil");
 
     const filtered = nomeacaoBoston.filter((item) => item.nivel === "facil");
-
     setItems(shuffleArray(filtered));
     setIndex(0);
     setResposta("");
@@ -120,8 +129,6 @@ const NomeacaoBoston = () => {
     setNumberDicaSemantica(0);
     setNumberDicaFonetica(0);
 
-    setStartDate(new Date());
-    setEndDate(new Date());
     setOpenFinishModal(false);
   };
 
@@ -234,7 +241,7 @@ const NomeacaoBoston = () => {
         )}
       </Box>
 
-      {/* Modal de conclusão */}
+      <Toast text={message} type={type} />
       <ModalFimJogos
         isOpen={openFinishModal}
         endTime={endDate}

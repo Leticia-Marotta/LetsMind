@@ -11,6 +11,8 @@ type AppContextType = {
   setNivel: (nivel: TNiveis) => void;
   selectedJogo: IJogos;
   setSelectedJogo: (jogo: IJogos) => void;
+  showToast: boolean;
+  setShowToast: (showToast: boolean) => void;
 };
 
 const initialState: AppContextType = {
@@ -20,6 +22,8 @@ const initialState: AppContextType = {
   setNivel: () => {},
   selectedJogo: {} as IJogos,
   setSelectedJogo: () => {},
+  showToast: false,
+  setShowToast: () => {},
 };
 
 export const AppContext = React.createContext<AppContextType>(initialState);
@@ -28,6 +32,7 @@ export const AppProvider = ({ children }: { children: React.ReactNode }) => {
   const [userName, setUserName] = useState<string>("");
   const [nivel, setNivel] = useState<TNiveis>("facil");
   const [selectedJogo, setSelectedJogo] = useState<IJogos>({} as IJogos);
+  const [showToast, setShowToast] = useState<boolean>(false);
 
   useEffect(() => {
     // Recupera o nome do usuário do localStorage ao montar o componente
@@ -46,6 +51,8 @@ export const AppProvider = ({ children }: { children: React.ReactNode }) => {
         setNivel,
         selectedJogo,
         setSelectedJogo,
+        showToast,
+        setShowToast,
       }}
     >
       {children}

@@ -1,4 +1,3 @@
-
 import { jsPDF } from "jspdf";
 import { getBase64FromImageUrl } from "./utils";
 import { IJogos } from "../interfaces/jogoInterface";
@@ -48,7 +47,7 @@ export const generateGamePDF = async ({
   // Tempo da sessão
   const duration = Math.max(
     0,
-    (endTime.getTime() - startTime.getTime()) / 1000
+    (endTime.getTime() - startTime.getTime()) / 1000,
   );
 
   const minutes = Math.floor(duration / 60);
@@ -74,10 +73,7 @@ export const generateGamePDF = async ({
   doc.setFontSize(17);
   doc.setTextColor(...darkPurple);
 
-  const titleLines = doc.splitTextToSize(
-    selectedJogo.nome,
-    pageWidth - 75
-  );
+  const titleLines = doc.splitTextToSize(selectedJogo.nome, pageWidth - 75);
 
   doc.text(titleLines, pageWidth / 2, 21, {
     align: "center",
@@ -87,12 +83,9 @@ export const generateGamePDF = async ({
   doc.setFontSize(8);
   doc.setTextColor(...gray);
 
-  doc.text(
-    `Gerado em: ${generatedAt}`,
-    pageWidth - margin,
-    39,
-    { align: "right" }
-  );
+  doc.text(`Gerado em: ${generatedAt}`, pageWidth - margin, 39, {
+    align: "right",
+  });
 
   doc.setDrawColor(...borderPurple);
   doc.setLineWidth(0.5);
@@ -116,11 +109,7 @@ export const generateGamePDF = async ({
   doc.setFontSize(9);
   doc.setTextColor(...gray);
 
-  doc.text(
-    "Resumo do desempenho durante a atividade.",
-    margin,
-    currentY
-  );
+  doc.text("Resumo do desempenho durante a atividade.", margin, currentY);
 
   currentY += 13;
 
@@ -149,7 +138,7 @@ export const generateGamePDF = async ({
 
     const lines = doc.splitTextToSize(
       content || "Não informado.",
-      contentWidth - 14
+      contentWidth - 14,
     );
 
     const cardHeight = Math.max(22, lines.length * 5 + 15);
@@ -162,15 +151,7 @@ export const generateGamePDF = async ({
     doc.setFillColor(...lightPurple);
     doc.setDrawColor(...borderPurple);
 
-    doc.roundedRect(
-      margin,
-      currentY,
-      contentWidth,
-      cardHeight,
-      3,
-      3,
-      "FD"
-    );
+    doc.roundedRect(margin, currentY, contentWidth, cardHeight, 3, 3, "FD");
 
     doc.setFont("helvetica", "bold");
     doc.setFontSize(9);
@@ -191,20 +172,12 @@ export const generateGamePDF = async ({
     title: string,
     value: string,
     x: number,
-    width: number
+    width: number,
   ) => {
     doc.setFillColor(...lightPurple);
     doc.setDrawColor(...borderPurple);
 
-    doc.roundedRect(
-      x,
-      currentY,
-      width,
-      28,
-      3,
-      3,
-      "FD"
-    );
+    doc.roundedRect(x, currentY, width, 28, 3, 3, "FD");
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
@@ -240,25 +213,20 @@ export const generateGamePDF = async ({
   const metricGap = 5;
   const metricWidth = (contentWidth - metricGap * 2) / 3;
 
-  addMetricCard(
-    "Tempo total",
-    formattedDuration,
-    margin,
-    metricWidth
-  );
+  addMetricCard("Tempo total", formattedDuration, margin, metricWidth);
 
   addMetricCard(
     "Total de erros",
     String(erros),
     margin + metricWidth + metricGap,
-    metricWidth
+    metricWidth,
   );
 
   addMetricCard(
     "Nível final",
     nivelFormatado(selectedJogo),
     margin + (metricWidth + metricGap) * 2,
-    metricWidth
+    metricWidth,
   );
 
   currentY += 37;
@@ -282,12 +250,12 @@ export const generateGamePDF = async ({
 
     addTextCard(
       "Dicas semânticas",
-      `Quantidade de dicas solicitadas: ${dicaSemantica}`
+      `Quantidade de dicas solicitadas: ${dicaSemantica}`,
     );
 
     addTextCard(
       "Dicas fonéticas",
-      `Quantidade de dicas solicitadas: ${dicaFonetica}`
+      `Quantidade de dicas solicitadas: ${dicaFonetica}`,
     );
   }
 
@@ -304,21 +272,13 @@ export const generateGamePDF = async ({
     doc.setPage(page);
 
     doc.setDrawColor(...borderPurple);
-    doc.line(
-      margin,
-      pageHeight - 19,
-      pageWidth - margin,
-      pageHeight - 19
-    );
+    doc.line(margin, pageHeight - 19, pageWidth - margin, pageHeight - 19);
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(...gray);
 
-    const footerLines = doc.splitTextToSize(
-      footerText,
-      contentWidth
-    );
+    const footerLines = doc.splitTextToSize(footerText, contentWidth);
 
     doc.text(footerLines, pageWidth / 2, pageHeight - 12, {
       align: "center",

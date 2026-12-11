@@ -1,5 +1,3 @@
-// import ModalFimJogos from "@commons/modals/ModalFimJogo";
-// import ModalInfoJogos from "@commons/modals/ModalInfoJogo";
 "use client";
 import { Box, Button, Typography } from "@mui/material";
 
@@ -9,12 +7,11 @@ import { useEffect, useState, useRef, useContext } from "react";
 
 import { Stage, Layer, Text, Line } from "react-konva";
 import { AppContext } from "@/src/contexts/AppContext";
-import { ArrowBack } from "@mui/icons-material";
-import Link from "next/link";
 import ModalFimJogos from "@/src/modais/FimJogoModal";
 import Header from "@/src/commons/header";
 import InstructionCard from "@/src/commons/instructionCard";
 import { COMMON_STYLES } from "@/src/utils/styles";
+import Toast, { TTypes } from "@/src/commons/toast";
 
 type Point = {
   x: number;
@@ -22,8 +19,11 @@ type Point = {
 };
 
 const TesteTrilhas = () => {
-  const { nivel, setNivel, selectedJogo } = useContext(AppContext);
+  const { nivel, setNivel, selectedJogo, setShowToast } =
+    useContext(AppContext);
 
+  const [message, setMessage] = useState<string>("");
+  const [type, setType] = useState<TTypes>("error");
   const [points, setPoints] = useState<Point[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [lines, setLines] = useState<[Point, Point][]>([]);
@@ -31,6 +31,7 @@ const TesteTrilhas = () => {
   const [order, setOrder] = useState<string[]>(["A"]);
   const [letters, setLetters] = useState<string[]>([]);
   const stageRef = useRef<any>(null);
+
   // usar para gerar relatório
   const [startTime, setStartTime] = useState<Date>(new Date());
   const [endTime, setEndTime] = useState<Date>(new Date());
@@ -87,20 +88,22 @@ const TesteTrilhas = () => {
     setOrder(["A"]);
 
     generatePoints();
-
-    setStartTime(new Date());
   };
 
   useEffect(() => {
     if (order.toString() === letters.toString()) {
       clear();
 
-      setEndTime(new Date());
-
       if (nivel === "facil") {
+        setMessage("Parabéns, você acertou! Vamos para o nível médio");
+        setType("success");
         setNivel("medio");
+        setShowToast(true);
       } else if (nivel === "medio") {
+        setType("success");
+        setMessage("Parabéns, você acertou! Vamos para o nível difícil");
         setNivel("dificil");
+        setShowToast(true);
       } else if (nivel === "dificil") {
         setEndTime(new Date());
         setOpenFinishModal(true);
@@ -146,7 +149,6 @@ const TesteTrilhas = () => {
   }, [nivel]);
 
   useEffect(() => {
-    setStartTime(new Date());
     generatePoints();
   }, [letters]);
 
@@ -188,11 +190,18 @@ const TesteTrilhas = () => {
 
       setOrder([...order, letters[idx].toString()]);
     } else {
+      setType("error");
+      setMessage("Ops, essa linha não fica nesse ponto, tente novamente");
       setErros((prev) => prev + 1);
+      setShowToast(true);
     }
 
     setTempLine([]);
   };
+
+  useEffect(() => {
+    setStartTime(new Date());
+  }, []);
 
   return (
     <Box sx={style.page}>
@@ -274,6 +283,8 @@ const TesteTrilhas = () => {
           </Box>
         </Box>
       </Box>
+
+      <Toast text={message} type={type} />
 
       <ModalFimJogos
         endTime={endTime}

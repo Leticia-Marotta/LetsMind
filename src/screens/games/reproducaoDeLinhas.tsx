@@ -1,23 +1,15 @@
 "use client";
 
 import { useContext, useEffect, useRef, useState } from "react";
-import Link from "next/link";
-
-import { Box, Typography, Button, IconButton } from "@mui/material";
-
-import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
+import { Box, Typography, Button } from "@mui/material";
 import RestartAltRoundedIcon from "@mui/icons-material/RestartAltRounded";
-
 import { Stage, Layer, Line, Circle } from "react-konva";
-
 import ModalFimJogos from "@/src/modais/FimJogoModal";
-// import ModalInfoJogos from "@commons/modals/ModalInfoJogo";
-// import Toast from "@commons/Toast";
 import { AppContext } from "@/src/contexts/AppContext";
-import { ArrowBack } from "@mui/icons-material";
 import Header from "@/src/commons/header";
 import InstructionCard from "@/src/commons/instructionCard";
 import { COMMON_STYLES } from "@/src/utils/styles";
+import Toast, { TTypes } from "@/src/commons/toast";
 
 const SIZE = 250;
 const GAP = 100;
@@ -35,12 +27,11 @@ type Point = {
 type LineConnection = [number, number];
 
 const ReproducaoDeLinhas = () => {
-  const { nivel, setNivel, selectedJogo } = useContext(AppContext);
-
-  const [showAlert, setShowAlert] = useState(false);
-  const [openModal, setOpenModal] = useState(false);
+  const { nivel, setNivel, selectedJogo, setShowToast } =
+    useContext(AppContext);
+  const [message, setMessage] = useState<string>("");
+  const [type, setType] = useState<TTypes>("error");
   const [openFinishModal, setOpenFinishModal] = useState(false);
-
   const [startDate, setStartDate] = useState<Date>(new Date());
   const [endDate, setEndDate] = useState<Date>(new Date());
 
@@ -48,7 +39,6 @@ const ReproducaoDeLinhas = () => {
 
   const stageRef = useRef<any>(null);
 
-  // Quantidade de linhas de acordo com o nível
   const levelMap: Record<string, number> = {
     facil: 4,
     medio: 6,
@@ -56,13 +46,10 @@ const ReproducaoDeLinhas = () => {
   };
 
   const CONNECTED_LINES = levelMap[nivel] ?? 4;
-
-  // Centralização dos desenhos
   const TOTAL_WIDTH = SIZE * 2 + GAP;
   const START_X = (STAGE_WIDTH - TOTAL_WIDTH) / 2;
   const START_Y = (STAGE_HEIGHT - SIZE) / 2;
 
-  // Gera os pontos ao redor de um quadrado
   const generateBorderPoints = (
     x: number,
     y: number,
@@ -71,7 +58,6 @@ const ReproducaoDeLinhas = () => {
     const step = SIZE / (pointsPerSide - 1);
     const pts: Point[] = [];
 
-    // Topo
     for (let i = 0; i < pointsPerSide; i++) {
       pts.push({
         x: x + i * step,
@@ -79,7 +65,6 @@ const ReproducaoDeLinhas = () => {
       });
     }
 
-    // Direita
     for (let i = 1; i < pointsPerSide - 1; i++) {
       pts.push({
         x: x + SIZE,
@@ -87,7 +72,6 @@ const ReproducaoDeLinhas = () => {
       });
     }
 
-    // Base
     for (let i = pointsPerSide - 1; i >= 0; i--) {
       pts.push({
         x: x + i * step,
@@ -95,7 +79,6 @@ const ReproducaoDeLinhas = () => {
       });
     }
 
-    // Esquerda
     for (let i = pointsPerSide - 2; i > 0; i--) {
       pts.push({
         x,
@@ -114,7 +97,6 @@ const ReproducaoDeLinhas = () => {
     POINTS_PER_SIDE,
   );
 
-  // Gera as conexões do modelo
   const generateConnectedLines = (points: Point[]): LineConnection[] => {
     const generatedLines: LineConnection[] = [];
     const used = new Set<number>();
@@ -150,22 +132,12 @@ const ReproducaoDeLinhas = () => {
     current?: Point;
   } | null>(null);
 
-  // Gera um novo desenho
   const generateNewGame = () => {
     setModelLines(generateConnectedLines(modelPoints));
     setLines([]);
     setTempLine(null);
   };
 
-  // Reinicia o desenho sempre que o nível mudar
-  useEffect(() => {
-    setStartDate(new Date());
-    generateNewGame();
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nivel]);
-
-  // Inicia o desenho de uma linha
   const startLine = (idx: number) => {
     setTempLine({
       startIndex: idx,
@@ -173,7 +145,6 @@ const ReproducaoDeLinhas = () => {
     });
   };
 
-  // Atualiza a posição da linha enquanto o usuário arrasta
   const moveLine = () => {
     if (!stageRef.current || !tempLine) return;
 
@@ -190,16 +161,13 @@ const ReproducaoDeLinhas = () => {
     });
   };
 
-  // Normaliza uma conexão para comparar independente da direção
   const normalizeLine = ([a, b]: LineConnection) => {
     return a < b ? `${a}-${b}` : `${b}-${a}`;
   };
 
-  // Finaliza o desenho de uma linha
   const endLine = (idx: number) => {
     if (!tempLine) return;
 
-    // Não permite conectar o ponto a ele mesmo
     if (idx === tempLine.startIndex) {
       setTempLine(null);
       return;
@@ -207,14 +175,13 @@ const ReproducaoDeLinhas = () => {
 
     const normalizedNew = normalizeLine([tempLine.startIndex, idx]);
 
-    // Evita conexões duplicadas
     const alreadyExists = lines.some(
       (line) => normalizeLine(line) === normalizedNew,
     );
 
     if (alreadyExists) {
       setTempLine(null);
-      setShowAlert(true);
+      setShowToast(true);
       return;
     }
 
@@ -223,7 +190,6 @@ const ReproducaoDeLinhas = () => {
     setTempLine(null);
   };
 
-  // Valida as linhas desenhadas
   const validateLines = () => {
     let localErrors = 0;
 
@@ -246,54 +212,49 @@ const ReproducaoDeLinhas = () => {
 
     if (localErrors > 0) {
       setErrors((prev) => prev + localErrors);
-      setShowAlert(true);
+      setShowToast(true);
+      setType("error");
+      setMessage(
+        `Ops, você teve ${localErrors} linhas incorretas. Tente novamente!`,
+      );
       return;
     }
 
-    // Avança de nível após acertar
     if (nivel === "facil") {
-      setOpenModal(true);
+      setMessage("Parabéns, você acertou! Vamos para o nível médio");
+      setType("success");
       setNivel("medio");
+      setShowToast(true);
     } else if (nivel === "medio") {
-      setOpenModal(true);
+      setType("success");
+      setMessage("Parabéns, você acertou! Vamos para o nível difícil");
       setNivel("dificil");
-    } else {
+      setShowToast(true);
+    } else if (nivel === "dificil") {
       setEndDate(new Date());
       setOpenFinishModal(true);
     }
   };
 
-  // Limpa as linhas desenhadas
-  const handleClear = () => {
-    setLines([]);
-    setTempLine(null);
-    setErrors((prev) => prev + 1);
-  };
-
-  // Gera outro padrão
   const handleRefresh = () => {
     generateNewGame();
     setErrors((prev) => prev + 1);
   };
 
-  // Reinicia o jogo
-  const handleRestart = () => {
-    setErrors(0);
-    setShowAlert(false);
-    setOpenModal(false);
-    setOpenFinishModal(false);
-    setStartDate(new Date());
-
+  useEffect(() => {
     generateNewGame();
-  };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nivel]);
+
+  useEffect(() => {
+    setStartDate(new Date());
+  }, []);
 
   return (
     <Box sx={style.page}>
-      {/* CABEÇALHO */}
       <Header nivel={nivel} selectedJogo={selectedJogo} />
       <InstructionCard text={selectedJogo.descricao} />
 
-      {/* ÁREA DO JOGO */}
       <Box sx={COMMON_STYLES.gameCard}>
         <Box sx={COMMON_STYLES.gameHeader}>
           <Typography sx={COMMON_STYLES.gameTitle}>
@@ -301,22 +262,18 @@ const ReproducaoDeLinhas = () => {
           </Typography>
 
           <Button
-            onClick={handleRestart}
+            onClick={() => {
+              setLines([])
+              setTempLine(null);
+              setErrors((prev) => prev + 1);
+            }}
             startIcon={<RestartAltRoundedIcon />}
             sx={COMMON_STYLES.restartButton}
           >
             Reiniciar
           </Button>
-          {/* <IconButton
-            onClick={handleRestart}
-            sx={style.restartButton}
-            title="Reiniciar jogo"
-          >
-            <RestartAltRoundedIcon />
-          </IconButton> */}
         </Box>
 
-        {/* LEGENDA */}
         <Box sx={style.legend}>
           <Box sx={style.legendItem}>
             <Box sx={style.legendDot} />
@@ -329,7 +286,6 @@ const ReproducaoDeLinhas = () => {
           </Box>
         </Box>
 
-        {/* CANVAS */}
         <Box sx={style.canvasWrapper}>
           <Box sx={style.canvasLabels}>
             <Typography sx={style.canvasLabel}>MODELO</Typography>
@@ -345,7 +301,6 @@ const ReproducaoDeLinhas = () => {
               onPointerMove={moveLine}
             >
               <Layer>
-                {/* MODELO */}
                 {modelLines.map(([a, b], i) => (
                   <Line
                     key={`model-${i}`}
@@ -370,7 +325,6 @@ const ReproducaoDeLinhas = () => {
                   />
                 ))}
 
-                {/* RESPOSTA DO USUÁRIO */}
                 {lines.map(([a, b], i) => (
                   <Line
                     key={`user-${i}`}
@@ -385,7 +339,6 @@ const ReproducaoDeLinhas = () => {
                   />
                 ))}
 
-                {/* LINHA TEMPORÁRIA */}
                 {tempLine?.current && (
                   <Line
                     points={[
@@ -400,7 +353,6 @@ const ReproducaoDeLinhas = () => {
                   />
                 )}
 
-                {/* PONTOS INTERATIVOS */}
                 {playPoints.map((point, i) => (
                   <Circle
                     key={`play-point-${i}`}
@@ -417,7 +369,6 @@ const ReproducaoDeLinhas = () => {
           </Box>
         </Box>
 
-        {/* PROGRESSO */}
         <Box sx={style.progressContainer}>
           <Typography sx={style.progressText}>
             Conexões realizadas: {lines.length} de {modelLines.length}
@@ -437,7 +388,6 @@ const ReproducaoDeLinhas = () => {
           </Box>
         </Box>
 
-        {/* BOTÕES */}
         <Box sx={style.buttons}>
           <Button
             variant="contained"
@@ -457,21 +407,7 @@ const ReproducaoDeLinhas = () => {
         </Box>
       </Box>
 
-      {/* ALERTA
-      <Toast
-        open={showAlert}
-        text="Ops, os padrões estão diferentes!"
-        onClose={() => setShowAlert(false)}
-        backgroundColor="#FFE55D"
-      />
-
-      <ModalInfoJogos
-        isOpen={openModal}
-        onClose={() => setOpenModal(false)}
-        path={selectedJogo.path}
-      /> */}
-
-      {/* MODAL DE FINALIZAÇÃO */}
+      <Toast text={message} type={type} />
       <ModalFimJogos
         isOpen={openFinishModal}
         onClose={() => setOpenFinishModal(false)}
