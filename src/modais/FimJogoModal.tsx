@@ -75,7 +75,7 @@ const ModalFimJogos = ({
         </Box>
 
         <Box sx={style.row}>
-          <Link href="/home" style={{ textDecoration: "none" }}>
+          <Link href="/home" style={{ textDecoration: "none", color: "black" }}>
             Voltar ao início
           </Link>
         </Box>

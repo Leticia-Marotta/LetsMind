@@ -93,13 +93,13 @@ const CorRespondencia = () => {
     }
 
     if (nivel === "facil") {
-      setMessage("Parabéns, você acertou! Vamos para o nível médio");
+      setMessage("Parabéns, você terminou! Vamos para o nível médio");
       setType("success");
       setNivel("medio");
       setShowToast(true);
     } else if (nivel === "medio") {
       setType("success");
-      setMessage("Parabéns, você acertou! Vamos para o nível difícil");
+      setMessage("Parabéns, você terminou! Vamos para o nível difícil");
       setNivel("dificil");
       setShowToast(true);
     } else if (nivel === "dificil") {
@@ -196,7 +196,7 @@ const CorRespondencia = () => {
           </Box>
         </Box>
       </Box>
-      
+
       <Toast text={message} type={type} />
 
       <ModalFimJogos
