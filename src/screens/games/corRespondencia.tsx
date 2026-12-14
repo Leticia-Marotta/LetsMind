@@ -113,11 +113,11 @@ const CorRespondencia = () => {
     setIndex((prev) => prev + 1);
   };
 
-  if (!current) return null;
-
   useEffect(() => {
     setStartDate(new Date());
   }, []);
+
+  if (!current) return null;
 
   return (
     <Box sx={style.page}>
